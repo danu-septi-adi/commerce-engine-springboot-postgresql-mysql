@@ -1,0 +1,40 @@
+services:
+  spring-order:
+    build: { context: ., args: { SERVICE_DIR: order } }
+    container_name: compastian-spring-order
+    ports: ["8301:8301"]
+    environment:
+      SERVER_PORT: "8301"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/order_db
+      SPRING_DATASOURCE_USERNAME: compastian
+      SPRING_DATASOURCE_PASSWORD: compastian_dev_pg
+    networks: [compastian_mesh]
+    restart: unless-stopped
+
+  spring-inventory:
+    build: { context: ., args: { SERVICE_DIR: inventory } }
+    container_name: compastian-spring-inventory
+    ports: ["8302:8302"]
+    environment:
+      SERVER_PORT: "8302"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/inventory_db
+      SPRING_DATASOURCE_USERNAME: compastian
+      SPRING_DATASOURCE_PASSWORD: compastian_dev_pg
+    networks: [compastian_mesh]
+    restart: unless-stopped
+
+  spring-billing:
+    build: { context: ., args: { SERVICE_DIR: billing } }
+    container_name: compastian-spring-billing
+    ports: ["8303:8303"]
+    environment:
+      SERVER_PORT: "8303"
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/billing_db?useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: compastian
+      SPRING_DATASOURCE_PASSWORD: compastian_dev_mysql
+    networks: [compastian_mesh]
+    restart: unless-stopped
+
+networks:
+  compastian_mesh:
+    external: true
