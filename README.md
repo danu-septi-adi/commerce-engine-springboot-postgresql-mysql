@@ -1,5 +1,7 @@
 # Compastian Group — Commerce Engine (Java 21 + Spring Boot + PostgreSQL + MySQL)
 
+**[English](./README.md) · [Bahasa Indonesia](./README.id.md)**
+
 ![Java](https://img.shields.io/badge/Java-21-007396?logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3-6DB33F?logo=springboot&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
